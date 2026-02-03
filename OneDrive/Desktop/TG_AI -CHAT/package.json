@@ -1,0 +1,13 @@
+{
+  "name": "cyber-term-ollama",
+  "version": "2.0.0",
+  "description": "Cyber Term v2.0 with Ollama integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

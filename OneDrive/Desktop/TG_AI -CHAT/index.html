@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Term v2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-grid">
+        <header class="header-panel">
+            <div id="clock" class="digital-clock">00:00:00</div>
+            <div id="date" class="date-display">JAN 01, 2026</div>
+
+            <div class="system-stats">
+                <div class="stat-row">
+                    <span>CPU_USAGE</span>
+                    <div class="bar-graph">
+                        <div class="fill fill-45"></div>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <span>MEMORY</span>
+                    <div class="bar-graph">
+                        <div class="fill fill-62"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="left-sidebar">
+            <div class="mode-container">
+                <h3>PERFORMANCE MODE</h3>
+                <button class="mode-btn active" data-mode="auto" id="btn-auto">Auto</button>
+                <button class="mode-btn" data-mode="fast">Fast</button>
+                <button class="mode-btn" data-mode="clean">Clean</button>
+                <button class="mode-btn" data-mode="heavy">Heavy</button>
+                <button class="mode-btn" data-mode="all-rounder">All-rounder</button>
+            </div>
+            <div class="status-log">
+                <p>> System Optimized</p>
+                <p>> Mode: <span id="current-mode-display">AUTO</span></p>
+            </div>
+        </aside>
+
+        <main class="chat-interface">
+            <div class="chat-history" id="chat-history">
+                <div class="msg ai">
+                    <div class="msg-content">System initialized. Neural link established. Waiting for input...</div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="listening-indicator" id="listening-indicator">🔴 LISTENING...</div>
+                <div class="speaking-indicator" id="speaking-indicator">🔊 SPEAKING...</div>
+                <div class="waveform-visual" id="waveform-visual">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="input-wrapper">
+                    <button id="mic-btn" class="control-btn" title="Voice Input (Mic)" aria-label="Toggle microphone">🎤</button>
+                    <button id="speaker-btn" class="control-btn" title="Voice Output" aria-label="Toggle speaker">🔊</button>
+                    <textarea id="user-input" placeholder="Ask me anything..." rows="1"></textarea>
+                    <button id="file-btn" class="control-btn" title="Attach File" aria-label="Attach file or image">📎</button>
+                    <button id="send-btn">SEND</button>
+                </div>
+                <div id="file-preview" class="file-preview"></div>
+                <label for="file-input" class="sr-only">Upload file or image</label>
+                <input id="file-input" type="file" accept="image/*,.pdf,.txt">
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="notification-panel">
+                <div class="notif success">
+                    <div class="icon">✔</div>
+                    <div class="text">
+                        <strong>Token Activated</strong>
+                        <small>IP: 192.168.1.105</small>
+                    </div>
+                </div>
+                <div class="notif error">
+                    <div class="icon">!</div>
+                    <div class="text">
+                        <strong>Network Warning</strong>
+                        <small>Latency: 124ms</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="traffic-monitor">
+                <span>TRAFFIC</span>
+                <div class="traffic-graph">
+                    <div class="bar traffic-bar-30"></div>
+                    <div class="bar traffic-bar-50"></div>
+                    <div class="bar traffic-bar-80"></div>
+                    <div class="bar traffic-bar-40"></div>
+                    <div class="bar traffic-bar-90"></div>
+                    <div class="bar traffic-bar-60"></div>
+                    <div class="bar traffic-bar-20"></div>
+                </div>
+            </div>
+
+            <div class="token-section">
+                <label for="tokenInput">ENTER YOUR TOKEN ID</label>
+
+                <input id="tokenInput" type="text" value="XJ-99-ACCESS-DENIED" class="token-input" disabled readonly aria-label="Token ID (disabled)">
+
+                <button class="action-btn" disabled aria-disabled="true">
+        ACTIVATE
+      </button>
+
+                <button class="action-btn secondary">
+    CLICK ME
+  </button>
+            </div>
+
+        </aside>
+
+        <section class="keyboard-container">
+            <div class="keyboard-wrapper" id="virtual-keyboard">
+                <div class="kb-row">
+                    <div class="key" data-key="Escape">Esc</div>
+                    <div class="spacer"></div>
+                    <div class="key" data-key="F1">F1</div>
+                    <div class="key" data-key="F2">F2</div>
+                    <div class="key" data-key="F3">F3</div>
+                    <div class="key" data-key="F4">F4</div>
+                    <div class="spacer"></div>
+                    <div class="key" data-key="F5">F5</div>
+                    <div class="key" data-key="F6">F6</div>
+                    <div class="key" data-key="F7">F7</div>
+                    <div class="key" data-key="F8">F8</div>
+                    <div class="spacer"></div>
+                    <div class="key" data-key="F9">F9</div>
+                    <div class="key" data-key="F10">F10</div>
+                    <div class="key" data-key="F11">F11</div>
+                    <div class="key" data-key="F12">F12</div>
+                    <div class="spacer"></div>
+                    <div class="key" data-key="PrintScreen">Prt</div>
+                    <div class="key" data-key="ScrollLock" id="key-scroll">Scr
+                        <div class="light"></div>
+                    </div>
+                    <div class="key" data-key="Pause">Brk</div>
+                </div>
+
+                <div class="kb-row">
+                    <div class="key" data-key="`">`</div>
+                    <div class="key" data-key="1">1</div>
+                    <div class="key" data-key="2">2</div>
+                    <div class="key" data-key="3">3</div>
+                    <div class="key" data-key="4">4</div>
+                    <div class="key" data-key="5">5</div>
+                    <div class="key" data-key="6">6</div>
+                    <div class="key" data-key="7">7</div>
+                    <div class="key" data-key="8">8</div>
+                    <div class="key" data-key="9">9</div>
+                    <div class="key" data-key="0">0</div>
+                    <div class="key" data-key="-">-</div>
+                    <div class="key" data-key="=">=</div>
+                    <div class="key wide" data-key="Backspace">Back</div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="Insert">Ins</div>
+                    <div class="key" data-key="Home">Hom</div>
+                    <div class="key" data-key="PageUp">PgU</div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="NumLock" id="key-num">Num
+                        <div class="light"></div>
+                    </div>
+                    <div class="key" data-key="/">/</div>
+                    <div class="key" data-key="*">*</div>
+                    <div class="key" data-key="-">-</div>
+                </div>
+
+                <div class="kb-row">
+                    <div class="key wide" data-key="Tab">Tab</div>
+                    <div class="key" data-key="q">Q</div>
+                    <div class="key" data-key="w">W</div>
+                    <div class="key" data-key="e">E</div>
+                    <div class="key" data-key="r">R</div>
+                    <div class="key" data-key="t">T</div>
+                    <div class="key" data-key="y">Y</div>
+                    <div class="key" data-key="u">U</div>
+                    <div class="key" data-key="i">I</div>
+                    <div class="key" data-key="o">O</div>
+                    <div class="key" data-key="p">P</div>
+                    <div class="key" data-key="[">[</div>
+                    <div class="key" data-key="]">]</div>
+                    <div class="key wide" data-key="\">|</div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="Delete">Del</div>
+                    <div class="key" data-key="End">End</div>
+                    <div class="key" data-key="PageDown">PgD</div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="7">7</div>
+                    <div class="key" data-key="8">8</div>
+                    <div class="key" data-key="9">9</div>
+                    <div class="key tall" data-key="+">+</div>
+                </div>
+
+                <div class="kb-row">
+                    <div class="key wide-caps" data-key="CapsLock" id="key-caps">Caps
+                        <div class="light"></div>
+                    </div>
+                    <div class="key" data-key="a">A</div>
+                    <div class="key" data-key="s">S</div>
+                    <div class="key" data-key="d">D</div>
+                    <div class="key" data-key="f">F</div>
+                    <div class="key" data-key="g">G</div>
+                    <div class="key" data-key="h">H</div>
+                    <div class="key" data-key="j">J</div>
+                    <div class="key" data-key="k">K</div>
+                    <div class="key" data-key="l">L</div>
+                    <div class="key" data-key=";">;</div>
+                    <div class="key" data-key="'">'</div>
+                    <div class="key wide-enter" data-key="Enter">Enter</div>
+
+                    <div class="spacer-nav-empty"></div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="4">4</div>
+                    <div class="key" data-key="5">5</div>
+                    <div class="key" data-key="6">6</div>
+                </div>
+
+                <div class="kb-row">
+                    <div class="key wide-shift" data-key="Shift" id="key-lshift">Shift</div>
+                    <div class="key" data-key="z">Z</div>
+                    <div class="key" data-key="x">X</div>
+                    <div class="key" data-key="c">C</div>
+                    <div class="key" data-key="v">V</div>
+                    <div class="key" data-key="b">B</div>
+                    <div class="key" data-key="n">N</div>
+                    <div class="key" data-key="m">M</div>
+                    <div class="key" data-key=",">,</div>
+                    <div class="key" data-key=".">.</div>
+                    <div class="key" data-key="/">/</div>
+                    <div class="key wide-shift" data-key="Shift" id="key-rshift">Shift</div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="ArrowUp">▲</div>
+                    <div class="spacer-nav"></div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="1">1</div>
+                    <div class="key" data-key="2">2</div>
+                    <div class="key" data-key="3">3</div>
+                    <div class="key tall" data-key="Enter">Ent</div>
+                </div>
+
+                <div class="kb-row">
+                    <div class="key" data-key="Control">Ctrl</div>
+                    <div class="key" data-key="Meta">Win</div>
+                    <div class="key" data-key="Alt">Alt</div>
+                    <div class="key wide-space" data-key=" "></div>
+                    <div class="key" data-key="Alt">Alt</div>
+                    <div class="key" data-key="Meta">Win</div>
+                    <div class="key" data-key="ContextMenu">Menu</div>
+                    <div class="key" data-key="Control">Ctrl</div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key" data-key="ArrowLeft">◄</div>
+                    <div class="key" data-key="ArrowDown">▼</div>
+                    <div class="key" data-key="ArrowRight">►</div>
+
+                    <div class="spacer-nav"></div>
+                    <div class="key wide-0" data-key="0">0</div>
+                    <div class="key" data-key=".">.</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
